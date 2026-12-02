@@ -9,6 +9,8 @@
     <link rel="icon" type="image/png" href="logo.png">
     <link rel="apple-touch-icon" href="logo.png">
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;800&display=swap" rel="stylesheet">
+    <!-- Player video: Plyr + hls.js per incorporare gli stream HLS di PeerTube -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/plyr@3.7.8/dist/plyr.css">
     <style>
         /* --- STILE CSS --- */
         :root {
@@ -189,7 +191,7 @@
             background-position: center;
         }
 
-        /* --- VIDEO NELLA PLAYLIST --- */
+        /* --- VIDEO PEERTUBE CON PLYR --- */
         .video-grid {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
@@ -215,6 +217,7 @@
             display: block;
             border-radius: 6px;
             background: #000;
+            aspect-ratio: 16 / 9;   /* area player uniforme prima del caricamento */
         }
 
         .video-card figcaption {
@@ -224,6 +227,19 @@
             font-size: 0.9rem;
             text-transform: uppercase;
             letter-spacing: 1.5px;
+        }
+
+        /* Accenti del player Plyr in tema col sito */
+        .plyr--full-ui input[type="range"] {
+            color: var(--primary-color);
+        }
+        .plyr__control--overlaid,
+        .plyr--video .plyr__control.plyr__tab-focus,
+        .plyr--video .plyr__control:hover {
+            background: var(--primary-color);
+        }
+        .plyr--full-ui input[type="range"]::-webkit-slider-thumb {
+            background: var(--primary-color);
         }
 
         /* --- SEZIONE LA BAND --- */
@@ -479,7 +495,6 @@
                 <li><a href="#gallery">Galleria</a></li>
                 <li><a href="#news">News</a></li>
                 <li><a href="#tour">Live</a></li>
-                <li><a href="#credits">Credits</a></li>
                 <li><a href="#contact">Contatti</a></li>
             </ul>
         </nav>
@@ -496,31 +511,24 @@
 
     
 
-    <!-- Sezione Playlist Video (Peertube) -->
+    <!-- Sezione Playlist: video PeerTube incorporati con player Plyr -->
     <section id="playlists">
         <h2>La Nostra Playlist</h2>
-        <p style="text-align: center; color: #ccc;">
-            <a href="https://peertube.uno/w/p/tX5VFfWauHVZ2BTLVCEW5V" target="_blank" rel="noopener" style="color: var(--primary-color); text-decoration: none; font-weight: 600;">
-                &#9654; Apri la playlist su Peertube
-            </a>
-        </p>
 
-        <!-- Due video locali: mettere i file video1.mp4 e video2.mp4
-             nella stessa cartella di questo file HTML -->
+        <!-- I due video sono pubblicati su PeerTube (canale Proxima Manus)
+             e vengono riprodotti in pagina come stream HLS -->
         <div class="video-grid">
             <figure class="video-card">
-                <video controls preload="metadata" playsinline>
-                    <source src="video1.mp4" type="video/mp4">
-                    Il tuo browser non supporta la riproduzione del video.
+                <video id="player-zina" controls crossorigin playsinline
+                       poster="https://peertube.uno/lazy-static/thumbnails/81f53ce6-f978-4468-86ef-23a170d0a4fc.jpg">
                 </video>
-                <figcaption>Live — Video 1</figcaption>
+                <figcaption>Proxima Manus — Zina</figcaption>
             </figure>
             <figure class="video-card">
-                <video controls preload="metadata" playsinline>
-                    <source src="video2.mp4" type="video/mp4">
-                    Il tuo browser non supporta la riproduzione del video.
+                <video id="player-knockin" controls crossorigin playsinline
+                       poster="https://peertube.uno/lazy-static/thumbnails/e9a61b97-b3b8-49b7-a577-74a6db01a0c7.jpg">
                 </video>
-                <figcaption>Live — Video 2</figcaption>
+                <figcaption>Proxima Manus — Knockin' on heaven's door</figcaption>
             </figure>
         </div>
     </section>
@@ -632,9 +640,17 @@
         <h2>News & Insights</h2>
         
         <div class="news-item">
-            <h3 class="news-title">Un video di Natale in arrivo</h3>
+            <h3 class="news-title">News</h3>
             <div class="news-text">
-                <p>Stiamo lavorando a qualcosa di speciale: il nostro video di Natale, che crediamo saprà sorprendere tutti. Per ora preferiamo non svelare altro: il progetto è ancora in preparazione e stiamo sistemando gli ultimi dettagli. Lo pubblicheremo qui e sul nostro canale video; nel frattempo, restate sintonizzati.</p>
+                <p>"Testo della news.</p>
+                <br>
+                <p>.</p>
+                <br>
+                <p><em>Il testo completo è qui sotto</em></p>
+                <hr style="border-color: #333; margin: 20px 0;">
+                <p><strong>Testo completo:</strong></p>
+                <p>.</p>
+                <p>.</p>
             </div>
         </div>
     </section>
@@ -658,20 +674,11 @@
         </div>
     </section>
 
-    <!-- Sezione Credits -->
-    <section id="credits">
-        <h2>Credits</h2>
-        <p class="band-intro">
-            Proxima Manus è un progetto della scuola di musica
-            <a href="https://www.arte-suono.it/" target="_blank" rel="noopener" style="color: var(--primary-color); text-decoration: none; font-weight: 600;">Artesuono</a>.
-        </p>
-    </section>
-
     <!-- Footer -->
     <footer id="contact">
         <img src="logo.png" alt="Proxima Manus Logo" style="width: 150px; margin-bottom: 20px; opacity: 0.8;">
         <p>Booking: management@proximamanus.com</p>
-        <p>Seguiteci @ProximaManus - <a href="https://peertube.uno/w/p/tX5VFfWauHVZ2BTLVCEW5V" target="_blank" rel="noopener">Canale video</a></p>
+        <p>Seguiteci: @ProximaManus &middot; <a href="https://www.youtube.com/@giovavan" target="_blank" rel="noopener">Canale YouTube</a></p>
         <br>
         <p>&copy; 2026 Proxima Manus.</p>
     </footer>
@@ -687,6 +694,73 @@
     // Chiudi con il tasto ESC
     document.addEventListener('keydown', e => {
         if (e.key === 'Escape') closeLightbox();
+    });
+</script>
+
+<!-- Player video: hls.js + Plyr per gli stream PeerTube incorporati -->
+<script src="https://cdn.jsdelivr.net/npm/hls.js@1.5.17/dist/hls.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/plyr@3.7.8/dist/plyr.min.js"></script>
+<script>
+    // Video PeerTube del canale Proxima Manus (stream HLS 480p + fallback MP4)
+    const PEERTUBE_VIDEOS = [
+        {
+            videoId: 'player-zina',
+            src: 'https://peertube.uno/static/streaming-playlists/hls/0b0fe3ec-d3b6-425e-80b9-10432edca8b9/f2d587ed-792d-41b4-b03f-821bbaaa24e3-master.m3u8',
+            fallback: 'https://peertube.uno/download/streaming-playlists/hls/videos/0b0fe3ec-d3b6-425e-80b9-10432edca8b9-480-fragmented.mp4'
+        },
+        {
+            videoId: 'player-knockin',
+            src: 'https://peertube.uno/static/streaming-playlists/hls/a27df7ca-2a5f-46d2-8569-1f1691abf7d6/36794f56-d5cc-4755-8770-415fb4354e16-master.m3u8',
+            fallback: 'https://peertube.uno/download/streaming-playlists/hls/videos/a27df7ca-2a5f-46d2-8569-1f1691abf7d6-480-fragmented.mp4'
+        }
+    ];
+
+    function setupVideo(video, src, fallback) {
+        if (window.Hls && Hls.isSupported()) {
+            // Browser senza HLS nativo (Chrome, Firefox, Edge...): hls.js
+            const hls = new Hls({ maxBufferLength: 30 });
+            hls.loadSource(src);
+            hls.attachMedia(video);
+            hls.on(Hls.Events.ERROR, function (event, data) {
+                if (data.fatal) {
+                    console.error('Errore HLS (' + video.id + '):', data.type, data.details);
+                    hls.destroy();
+                    if (fallback) video.src = fallback;
+                }
+            });
+        } else if (video.canPlayType('application/vnd.apple.mpegurl')) {
+            // Safari / iOS: HLS riprodotto nativamente dal browser
+            video.src = src;
+        } else if (fallback) {
+            // Nessun supporto HLS: file video progressivo
+            console.warn('HLS non supportato per ' + video.id + ', uso fallback MP4.');
+            video.src = fallback;
+        }
+    }
+
+    PEERTUBE_VIDEOS.forEach(function (v) {
+        const video = document.getElementById(v.videoId);
+        if (video) setupVideo(video, v.src, v.fallback);
+    });
+
+    // Inizializza Plyr sopra i due elementi video
+    document.addEventListener('DOMContentLoaded', function () {
+        const players = Plyr.setup('video[id^="player-"]', {
+            controls: ['play', 'progress', 'current-time', 'mute', 'volume', 'fullscreen'],
+            settings: [],
+            keyboard: { focused: true, global: true },
+            tooltips: { controls: true, seek: true },
+            seekTime: 10,
+            storage: { enabled: false }
+        });
+        players.forEach(function (p) {
+            p.on('playing', function () {
+                // metti in pausa gli altri player quando uno parte
+                players.forEach(function (other) {
+                    if (other !== p) other.pause();
+                });
+            });
+        });
     });
 </script>
 
