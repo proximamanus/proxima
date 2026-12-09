@@ -9,8 +9,7 @@
     <link rel="icon" type="image/png" href="logo.png">
     <link rel="apple-touch-icon" href="logo.png">
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;800&display=swap" rel="stylesheet">
-    <!-- Player video: Plyr + hls.js per incorporare gli stream HLS di PeerTube -->
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/plyr@3.7.8/dist/plyr.css">
+    <!-- Video della playlist incorporati da YouTube -->
     <style>
         /* --- STILE CSS --- */
         :root {
@@ -191,7 +190,7 @@
             background-position: center;
         }
 
-        /* --- VIDEO PEERTUBE CON PLYR --- */
+        /* --- VIDEO YOUTUBE --- */
         .video-grid {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
@@ -212,12 +211,23 @@
             border-color: var(--primary-color);
         }
 
-        .video-card video {
-            width: 100%;
-            display: block;
+        /* Container responsive 16:9 per l'iframe YouTube */
+        .video-card .youtube-container {
+            position: relative;
+            padding-bottom: 56.25%;
+            height: 0;
+            overflow: hidden;
             border-radius: 6px;
             background: #000;
-            aspect-ratio: 16 / 9;   /* area player uniforme prima del caricamento */
+        }
+
+        .video-card .youtube-container iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border: 0;
         }
 
         .video-card figcaption {
@@ -227,19 +237,6 @@
             font-size: 0.9rem;
             text-transform: uppercase;
             letter-spacing: 1.5px;
-        }
-
-        /* Accenti del player Plyr in tema col sito */
-        .plyr--full-ui input[type="range"] {
-            color: var(--primary-color);
-        }
-        .plyr__control--overlaid,
-        .plyr--video .plyr__control.plyr__tab-focus,
-        .plyr--video .plyr__control:hover {
-            background: var(--primary-color);
-        }
-        .plyr--full-ui input[type="range"]::-webkit-slider-thumb {
-            background: var(--primary-color);
         }
 
         /* --- SEZIONE LA BAND --- */
@@ -512,24 +509,33 @@
 
     
 
-    <!-- Sezione Playlist: video PeerTube incorporati con player Plyr -->
+    <!-- Sezione Playlist: video YouTube incorporati (canale Proxima Manus) -->
     <section id="playlists">
         <h2>La Nostra Playlist</h2>
 
-        <!-- I due video sono pubblicati su PeerTube (canale Proxima Manus)
-             e vengono riprodotti in pagina come stream HLS -->
+        <!-- I due video sono pubblicati sul canale YouTube di Proxima Manus -->
         <div class="video-grid">
             <figure class="video-card">
-                <video id="player-zina" controls crossorigin playsinline
-                       poster="https://peertube.uno/lazy-static/thumbnails/81f53ce6-f978-4468-86ef-23a170d0a4fc.jpg">
-                </video>
-                <figcaption>Proxima Manus — Zina</figcaption>
+                <div class="youtube-container">
+                    <iframe src="https://www.youtube.com/embed/sPibHNzWrho"
+                            title="Proxima Manus — Be Bop a Lula"
+                            frameborder="0"
+                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                            allowfullscreen
+                            loading="lazy"></iframe>
+                </div>
+                <figcaption>Proxima Manus — Be Bop a Lula</figcaption>
             </figure>
             <figure class="video-card">
-                <video id="player-knockin" controls crossorigin playsinline
-                       poster="https://peertube.uno/lazy-static/thumbnails/e9a61b97-b3b8-49b7-a577-74a6db01a0c7.jpg">
-                </video>
-                <figcaption>Proxima Manus — Knockin' on heaven's door</figcaption>
+                <div class="youtube-container">
+                    <iframe src="https://www.youtube.com/embed/pRFCR7AFSQg"
+                            title="Proxima Manus — Knockin' on Heaven's Door"
+                            frameborder="0"
+                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                            allowfullscreen
+                            loading="lazy"></iframe>
+                </div>
+                <figcaption>Proxima Manus — Knockin' on Heaven's Door</figcaption>
             </figure>
         </div>
     </section>
@@ -681,7 +687,7 @@
     <footer id="contact">
         <img src="logo.png" alt="Proxima Manus Logo" style="width: 150px; margin-bottom: 20px; opacity: 0.8;">
         <p>Booking: management@proximamanus.com</p>
-         <p>Seguiteci @ProximaManus - <a href="https://peertube.uno/w/p/tX5VFfWauHVZ2BTLVCEW5V" target="_blank" rel="noopener">Canale video</a></p>
+         <p>Seguiteci @ProximaManus - <a href="https://www.youtube.com/@proximamanus" target="_blank" rel="noopener">Canale video</a></p>
 
         <br>
         <p>&copy; 2026 Proxima Manus.</p>
@@ -701,72 +707,7 @@
     });
 </script>
 
-<!-- Player video: hls.js + Plyr per gli stream PeerTube incorporati -->
-<script src="https://cdn.jsdelivr.net/npm/hls.js@1.5.17/dist/hls.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/plyr@3.7.8/dist/plyr.min.js"></script>
-<script>
-    // Video PeerTube del canale Proxima Manus (stream HLS 480p + fallback MP4)
-    const PEERTUBE_VIDEOS = [
-        {
-            videoId: 'player-zina',
-            src: 'https://peertube.uno/static/streaming-playlists/hls/0b0fe3ec-d3b6-425e-80b9-10432edca8b9/f2d587ed-792d-41b4-b03f-821bbaaa24e3-master.m3u8',
-            fallback: 'https://peertube.uno/download/streaming-playlists/hls/videos/0b0fe3ec-d3b6-425e-80b9-10432edca8b9-480-fragmented.mp4'
-        },
-        {
-            videoId: 'player-knockin',
-            src: 'https://peertube.uno/static/streaming-playlists/hls/a27df7ca-2a5f-46d2-8569-1f1691abf7d6/36794f56-d5cc-4755-8770-415fb4354e16-master.m3u8',
-            fallback: 'https://peertube.uno/download/streaming-playlists/hls/videos/a27df7ca-2a5f-46d2-8569-1f1691abf7d6-480-fragmented.mp4'
-        }
-    ];
-
-    function setupVideo(video, src, fallback) {
-        if (window.Hls && Hls.isSupported()) {
-            // Browser senza HLS nativo (Chrome, Firefox, Edge...): hls.js
-            const hls = new Hls({ maxBufferLength: 30 });
-            hls.loadSource(src);
-            hls.attachMedia(video);
-            hls.on(Hls.Events.ERROR, function (event, data) {
-                if (data.fatal) {
-                    console.error('Errore HLS (' + video.id + '):', data.type, data.details);
-                    hls.destroy();
-                    if (fallback) video.src = fallback;
-                }
-            });
-        } else if (video.canPlayType('application/vnd.apple.mpegurl')) {
-            // Safari / iOS: HLS riprodotto nativamente dal browser
-            video.src = src;
-        } else if (fallback) {
-            // Nessun supporto HLS: file video progressivo
-            console.warn('HLS non supportato per ' + video.id + ', uso fallback MP4.');
-            video.src = fallback;
-        }
-    }
-
-    PEERTUBE_VIDEOS.forEach(function (v) {
-        const video = document.getElementById(v.videoId);
-        if (video) setupVideo(video, v.src, v.fallback);
-    });
-
-    // Inizializza Plyr sopra i due elementi video
-    document.addEventListener('DOMContentLoaded', function () {
-        const players = Plyr.setup('video[id^="player-"]', {
-            controls: ['play', 'progress', 'current-time', 'mute', 'volume', 'fullscreen'],
-            settings: [],
-            keyboard: { focused: true, global: true },
-            tooltips: { controls: true, seek: true },
-            seekTime: 10,
-            storage: { enabled: false }
-        });
-        players.forEach(function (p) {
-            p.on('playing', function () {
-                // metti in pausa gli altri player quando uno parte
-                players.forEach(function (other) {
-                    if (other !== p) other.pause();
-                });
-            });
-        });
-    });
-</script>
+<!-- Player video: gli embed YouTube sono self-contained, non serve JS aggiuntivo -->
 
 </body>
 </html>
