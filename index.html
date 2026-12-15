@@ -239,6 +239,29 @@
             letter-spacing: 1.5px;
         }
 
+        /* Container responsive 9:16 per gli YouTube Shorts nella sezione News */
+        .short-container {
+            position: relative;
+            width: 100%;
+            max-width: 320px;
+            margin: 25px auto 0;
+            padding-bottom: 177.78%;   /* aspect-ratio 9:16 */
+            height: 0;
+            overflow: hidden;
+            border-radius: 10px;
+            background: #000;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+        }
+
+        .short-container iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border: 0;
+        }
+
         /* --- SEZIONE LA BAND --- */
         .band-intro {
             text-align: center;
@@ -647,9 +670,17 @@
         <h2>News & Insights</h2>
         
         <div class="news-item">
-            <h3 class="news-title">Un video di Natale in arrivo</h3>
+            <h3 class="news-title">Il nostro video di Natale è online</h3>
             <div class="news-text">
-                <p>Stiamo lavorando a qualcosa di speciale: il nostro video di Natale, che crediamo saprà sorprendere tutti. Per ora preferiamo non svelare altro: il progetto è ancora in preparazione e stiamo sistemando gli ultimi dettagli. Lo pubblicheremo qui e sul nostro canale video; nel frattempo, restate sintonizzati.</p>
+                <p>È finalmente pronto il nostro video di Natale: un regalo speciale per le feste che crediamo saprà sorprendervi. Lo trovate qui sotto e sul nostro canale YouTube, dove pubblichiamo tutti i video della band. Buone feste da tutti i Proxima Manus!</p>
+            </div>
+            <div class="short-container">
+                <iframe src="https://www.youtube.com/embed/bq0wQ-QNHL4"
+                        title="Proxima Manus — Video di Natale"
+                        frameborder="0"
+                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                        allowfullscreen
+                        loading="lazy"></iframe>
             </div>
         </div>
     </section>
@@ -711,3 +742,4 @@
 
 </body>
 </html>
+
